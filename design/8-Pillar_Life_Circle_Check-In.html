@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>12-Week Bloom — Life Circle Check-In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#886f67",
+            "on-surface-variant": "#53433e",
+            "on-error": "#ffffff",
+            "secondary-container": "#cee6d2",
+            "on-primary-fixed-variant": "#703623",
+            "primary-container": "#a8624c",
+            "surface-container-low": "#f6f3ee",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#31302d",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#57423b",
+            "secondary": "#4e6354",
+            "secondary-fixed": "#d1e8d5",
+            "on-primary": "#ffffff",
+            "secondary-fixed-dim": "#b5ccba",
+            "on-surface": "#1c1c19",
+            "surface-container": "#f0ede9",
+            "background": "#fcf9f4",
+            "outline": "#86736d",
+            "tertiary-fixed": "#fcdcd2",
+            "surface-container-highest": "#e5e2dd",
+            "outline-variant": "#d8c2bb",
+            "surface-dim": "#dcdad5",
+            "primary-fixed": "#ffdbd0",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#f3f0eb",
+            "surface-bright": "#fcf9f4",
+            "on-background": "#1c1c19",
+            "primary-fixed-dim": "#ffb59e",
+            "on-primary-container": "#fffbff",
+            "on-tertiary-fixed": "#281712",
+            "tertiary-fixed-dim": "#dec0b7",
+            "on-secondary-fixed": "#0c1f14",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#6e5750",
+            "surface-variant": "#e5e2dd",
+            "surface-tint": "#8d4d38",
+            "on-tertiary-container": "#fffbff",
+            "on-secondary-container": "#536858",
+            "on-secondary-fixed-variant": "#374b3d",
+            "surface-container-high": "#ebe8e3",
+            "surface": "#fcf9f4",
+            "primary": "#8a4b36",
+            "on-primary-fixed": "#390c01",
+            "inverse-primary": "#ffb59e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "margin": "1.25rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Playfair Display"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .ambient-shadow {
+      box-shadow: 0 8px 24px rgba(44, 38, 35, 0.06);
+    }
+    .segment-path {
+      transition: fill 0.3s ease, transform 0.25s ease, opacity 0.25s ease;
+      cursor: pointer;
+      transform-origin: 120px 120px;
+    }
+    .segment-path:hover {
+      opacity: 0.9;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col items-center">
+<div class="w-full max-w-[390px] md:max-w-[720px] min-h-screen bg-surface flex flex-col relative pb-28">
+<!-- TopAppBar -->
+<header class="bg-surface flex justify-between items-center w-full px-margin py-space-sm sticky top-0 z-30">
+<button aria-label="12-Week Bloom" class="p-2 rounded-full text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="spa">spa</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">12-Week Bloom</h1>
+<button aria-label="Account" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-margin pt-space-sm flex flex-col gap-space-lg">
+<!-- Editorial Header & Live Pill Badge -->
+<section class="flex flex-col items-center text-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest">WEEK 1 CHECK-IN</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+          Where does your energy want to go?
+        </h2>
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md transition-all duration-200" id="selection-badge">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span id="selection-count-text">3 of 3 Spotlight Pillars Selected</span>
+</div>
+</section>
+<!-- Interactive Radial 8-Segment Life Circle SVG -->
+<section class="flex flex-col items-center justify-center py-space-xs">
+<div class="relative w-[240px] h-[240px] flex items-center justify-center">
+<svg aria-label="8-Pillar Life Circle" class="w-full h-full overflow-visible" id="life-circle-svg" viewbox="0 0 240 240">
+<!-- Segments injected by JS -->
+</svg>
+<!-- Center Editorial Emblem -->
+<div class="absolute inset-0 m-auto w-[84px] h-[84px] rounded-full bg-surface-container-lowest border border-outline-variant flex flex-col items-center justify-center text-center pointer-events-none ambient-shadow">
+<span class="font-headline-sm text-headline-sm text-primary leading-none" id="center-count">3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Spotlight</span>
+</div>
+</div>
+</section>
+<!-- 2-Column Grid of 8 Tappable Pillar Cards -->
+<section aria-label="Life Pillars">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter" id="pillars-grid">
+<!-- Cards injected by JS -->
+</div>
+</section>
+</main>
+<!-- Bottom Sticky Primary CTA -->
+<div class="fixed bottom-0 left-0 right-0 z-40 flex justify-center pointer-events-none">
+<div class="w-full max-w-[390px] md:max-w-[720px] px-margin pb-space-lg pt-space-md bg-gradient-to-t from-surface via-surface to-transparent pointer-events-auto">
+<button class="w-full py-3.5 px-6 rounded-full bg-primary text-on-primary font-label-lg text-label-lg ambient-shadow hover:bg-primary-container active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" id="cta-button" type="button">
+<span id="cta-text">Spotlight These 3 Pillars</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Subtle Toast Feedback -->
+<div class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm opacity-0 pointer-events-none transition-opacity duration-300 ambient-shadow" id="toast">
+      You can spotlight up to 3 pillars. Deselect one to switch.
+    </div>
+</div>
+<script>
+    const pillars = [
+      { id: 1, name: "Fitness Capital", icon: "directions_run", selected: true, colorHex: "#C87D65", borderClass: "border-primary", badgeBg: "bg-primary-fixed", badgeText: "text-on-primary-fixed-variant" },
+      { id: 2, name: "Personal Capital", icon: "self_improvement", selected: true, colorHex: "#7D9382", borderClass: "border-secondary", badgeBg: "bg-secondary-container", badgeText: "text-on-secondary-container" },
+      { id: 3, name: "Financial Capital", icon: "savings", selected: true, colorHex: "#E6C7BE", borderClass: "border-tertiary-fixed-dim", badgeBg: "bg-tertiary-fixed", badgeText: "text-on-tertiary-fixed-variant" },
+      { id: 4, name: "Career & Purpose", icon: "work_outline", selected: false, colorHex: "#C87D65", borderClass: "border-primary", badgeBg: "bg-primary-fixed", badgeText: "text-on-primary-fixed-variant" },
+      { id: 5, name: "Family", icon: "family_restroom", selected: false, colorHex: "#7D9382", borderClass: "border-secondary", badgeBg: "bg-secondary-container", badgeText: "text-on-secondary-container" },
+      { id: 6, name: "Relationships", icon: "favorite_border", selected: false, colorHex: "#E6C7BE", borderClass: "border-tertiary-fixed-dim", badgeBg: "bg-tertiary-fixed", badgeText: "text-on-tertiary-fixed-variant" },
+      { id: 7, name: "Spiritual", icon: "spa", selected: false, colorHex: "#C87D65", borderClass: "border-primary", badgeBg: "bg-primary-fixed", badgeText: "text-on-primary-fixed-variant" },
+      { id: 8, name: "Rest & Joy", icon: "wb_sunny", selected: false, colorHex: "#7D9382", borderClass: "border-secondary", badgeBg: "bg-secondary-container", badgeText: "text-on-secondary-container" }
+    ];
+
+    const spotlightPalette = ["#C87D65", "#7D9382", "#E6C7BE"];
+    const mutedCream = "#F3EFE8";
+    const strokeCream = "#FAF7F2";
+
+    function polarToCartesian(cx, cy, r, angleInDegrees) {
+      const angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
+      return {
+        x: cx + (r * Math.cos(angleInRadians)),
+        y: cy + (r * Math.sin(angleInRadians))
+      };
+    }
+
+    function createDonutSegment(cx, cy, innerR, outerR, startAngle, endAngle) {
+      const startOuter = polarToCartesian(cx, cy, outerR, endAngle);
+      const endOuter = polarToCartesian(cx, cy, outerR, startAngle);
+      const startInner = polarToCartesian(cx, cy, innerR, endAngle);
+      const endInner = polarToCartesian(cx, cy, innerR, startAngle);
+      const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
+
+      return [
+        "M", startOuter.x, startOuter.y,
+        "A", outerR, outerR, 0, largeArcFlag, 0, endOuter.x, endOuter.y,
+        "L", endInner.x, endInner.y,
+        "A", innerR, innerR, 0, largeArcFlag, 1, startInner.x, startInner.y,
+        "Z"
+      ].join(" ");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    function togglePillar(id) {
+      const pillar = pillars.find(p => p.id === id);
+      if (!pillar) return;
+
+      const selectedCount = pillars.filter(p => p.selected).length;
+      if (!pillar.selected && selectedCount >= 3) {
+        showToast("You can spotlight up to 3 pillars. Deselect one to switch.");
+        return;
+      }
+
+      pillar.selected = !pillar.selected;
+      render();
+    }
+
+    function render() {
+      const svg = document.getElementById("life-circle-svg");
+      const grid = document.getElementById("pillars-grid");
+      const countText = document.getElementById("selection-count-text");
+      const centerCount = document.getElementById("center-count");
+      const ctaButton = document.getElementById("cta-button");
+      const ctaText = document.getElementById("cta-text");
+
+      const selectedPillars = pillars.filter(p => p.selected);
+      const selectedCount = selectedPillars.length;
+
+      countText.textContent = `${selectedCount} of 3 Spotlight Pillars Selected`;
+      centerCount.textContent = `${selectedCount}`;
+      ctaText.textContent = selectedCount === 3 ? "Spotlight These 3 Pillars" : `Select ${3 - selectedCount} More Pillar${3 - selectedCount === 1 ? "" : "s"}`;
+
+      if (selectedCount === 3) {
+        ctaButton.classList.remove("opacity-60");
+      } else {
+        ctaButton.classList.add("opacity-60");
+      }
+
+      // Render SVG 8 segments
+      svg.innerHTML = "";
+      const cx = 120, cy = 120, innerR = 48, outerR = 110;
+      const step = 360 / 8;
+      const gap = 3;
+
+      pillars.forEach((pillar, index) => {
+        const startAngle = index * step + gap / 2;
+        const endAngle = (index + 1) * step - gap / 2;
+        const d = createDonutSegment(cx, cy, innerR, outerR, startAngle, endAngle);
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        path.setAttribute("fill", pillar.selected ? pillar.colorHex : mutedCream);
+        path.setAttribute("stroke", strokeCream);
+        path.setAttribute("stroke-width", "1.5");
+        path.setAttribute("class", "segment-path");
+        path.setAttribute("aria-label", pillar.name);
+        path.addEventListener("click", () => togglePillar(pillar.id));
+        svg.appendChild(path);
+      });
+
+      // Render 2-Column Grid
+      grid.innerHTML = "";
+      pillars.forEach(pillar => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `text-left bg-surface-container-lowest rounded-xl p-4 flex flex-col justify-between gap-3 transition-all duration-200 active:scale-95 ${
+          pillar.selected
+            ? `border-2 ${pillar.borderClass} ambient-shadow`
+            : "border border-outline-variant hover:bg-surface-container-low"
+        }`;
+        card.addEventListener("click", () => togglePillar(pillar.id));
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex items-center justify-between w-full";
+
+        const iconWrap = document.createElement("span");
+        iconWrap.className = `material-symbols-outlined text-[20px] ${pillar.selected ? "text-on-surface" : "text-on-surface-variant"}`;
+        iconWrap.setAttribute("data-icon", pillar.icon);
+        iconWrap.textContent = pillar.icon;
+
+        const tag = document.createElement("span");
+        tag.className = `px-2.5 py-0.5 rounded-full font-label-sm text-label-sm ${
+          pillar.selected
+            ? `${pillar.badgeBg} ${pillar.badgeText}`
+            : "bg-surface-container-low text-on-surface-variant"
+        }`;
+        tag.textContent = pillar.selected ? "Spotlight" : "Maintenance";
+
+        topRow.appendChild(iconWrap);
+        topRow.appendChild(tag);
+
+        const title = document.createElement("span");
+        title.className = "font-title-md text-title-md text-on-surface";
+        title.textContent = pillar.name;
+
+        card.appendChild(topRow);
+        card.appendChild(title);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("cta-button").addEventListener("click", () => {
+      const selectedCount = pillars.filter(p => p.selected).length;
+      if (selectedCount < 3) {
+        showToast("Please select 3 Spotlight Pillars to continue.");
+      } else {
+        showToast("Your 3 Spotlight Pillars are locked in for this 12-Week cycle.");
+      }
+    });
+
+    render();
+  </script>
+</body></html>

@@ -1,0 +1,8 @@
+{
+  "name": "12-Week Bloom",
+  "description": "An editorial 12-week personal rhythm tracker to spotlight 3 life pillars, design needle-mover habits, and celebrate 85% graceful consistency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user workspace metadata linking to the active 12-week bloom cycle.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Preferred display name."
+        },
+        "activeCycleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of the active 12-week cycle."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "activeCycleId", "createdAt", "updatedAt"]
+    },
+    "BloomCycle": {
+      "title": "BloomCycle",
+      "description": "A 12-week seasonal cycle containing 3 spotlight pillars, pace mode, and weekly momentum scores.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the cycle owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Cycle label such as Cycle 01."
+        },
+        "dateRangeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Seasonal date range label."
+        },
+        "currentWeek": {
+          "type": "integer",
+          "description": "Active week index from 1 to 12."
+        },
+        "paceMode": {
+          "type": "string",
+          "enum": ["steady", "gentle"],
+          "description": "Current daily pace toggle."
+        },
+        "spotlightPillarIds": {
+          "type": "array",
+          "description": "Exactly 3 chosen spotlight pillar IDs."
+        },
+        "weeklyScores": {
+          "type": "array",
+          "description": "12 weekly consistency percentages (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "dateRangeLabel",
+        "currentWeek",
+        "paceMode",
+        "spotlightPillarIds",
+        "weeklyScores",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PillarPlan": {
+      "title": "PillarPlan",
+      "description": "12-week lag outcome and weekly lead indicators for a spotlighted life pillar.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pillarId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "lagOutcome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "leadIndicators": {
+          "type": "array",
+          "description": "1 to 6 weekly needle-mover lead indicators."
+        },
+        "consistency": {
+          "type": "integer",
+          "description": "Consistency percentage 0-100 for this pillar."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "pillarId",
+        "name",
+        "category",
+        "lagOutcome",
+        "leadIndicators",
+        "consistency",
+        "updatedAt"
+      ]
+    },
+    "DailyAction": {
+      "title": "DailyAction",
+      "description": "A daily checklist action tied to one spotlight pillar.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pillarId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pillarName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "completedToday": {
+          "type": "boolean"
+        },
+        "weeklyDone": {
+          "type": "integer"
+        },
+        "weeklyTarget": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "pillarId",
+        "pillarName",
+        "title",
+        "completedToday",
+        "weeklyDone",
+        "weeklyTarget",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document storing active cycle pointer."
+    },
+    "/users/{userId}/cycles/{cycleId}": {
+      "schema": { "$ref": "#/entities/BloomCycle" },
+      "description": "Owner-only 12-week cycle state and weekly consistency array."
+    },
+    "/users/{userId}/cycles/{cycleId}/pillars/{pillarId}": {
+      "schema": { "$ref": "#/entities/PillarPlan" },
+      "description": "Spotlight pillar lag outcomes and lead indicators inside a cycle."
+    },
+    "/users/{userId}/cycles/{cycleId}/actions/{actionId}": {
+      "schema": { "$ref": "#/entities/DailyAction" },
+      "description": "Daily checklist actions inside a cycle."
+    }
+  }
+}

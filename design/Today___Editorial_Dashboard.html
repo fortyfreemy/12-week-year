@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>12-Week Bloom — Today</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#886f67",
+            "on-surface-variant": "#53433e",
+            "on-error": "#ffffff",
+            "secondary-container": "#cee6d2",
+            "on-primary-fixed-variant": "#703623",
+            "primary-container": "#a8624c",
+            "surface-container-low": "#f6f3ee",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#31302d",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#57423b",
+            "secondary": "#4e6354",
+            "secondary-fixed": "#d1e8d5",
+            "on-primary": "#ffffff",
+            "secondary-fixed-dim": "#b5ccba",
+            "on-surface": "#1c1c19",
+            "surface-container": "#f0ede9",
+            "background": "#fcf9f4",
+            "outline": "#86736d",
+            "tertiary-fixed": "#fcdcd2",
+            "surface-container-highest": "#e5e2dd",
+            "outline-variant": "#d8c2bb",
+            "surface-dim": "#dcdad5",
+            "primary-fixed": "#ffdbd0",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#f3f0eb",
+            "surface-bright": "#fcf9f4",
+            "on-background": "#1c1c19",
+            "primary-fixed-dim": "#ffb59e",
+            "on-primary-container": "#fffbff",
+            "on-tertiary-fixed": "#281712",
+            "tertiary-fixed-dim": "#dec0b7",
+            "on-secondary-fixed": "#0c1f14",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#6e5750",
+            "surface-variant": "#e5e2dd",
+            "surface-tint": "#8d4d38",
+            "on-tertiary-container": "#fffbff",
+            "on-secondary-container": "#536858",
+            "on-secondary-fixed-variant": "#374b3d",
+            "surface-container-high": "#ebe8e3",
+            "surface": "#fcf9f4",
+            "primary": "#8a4b36",
+            "on-primary-fixed": "#390c01",
+            "inverse-primary": "#ffb59e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "margin": "1.25rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Playfair Display"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.6s ease-out;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile-first centered container (390px target, expands gracefully on larger screens) -->
+<div class="w-full max-w-[430px] md:max-w-[760px] min-h-screen flex flex-col relative pb-24">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface flex justify-between items-center w-full px-margin py-space-sm sticky top-0 z-40">
+<button aria-label="12-Week Bloom" class="p-2 -ml-2 rounded-full text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="spa">spa</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">12-Week Bloom</h1>
+<button aria-label="Account" class="p-2 -mr-2 rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin pt-space-sm space-y-space-lg">
+<!-- Editorial Date & Pace Toggle Row -->
+<section class="flex items-center justify-between gap-3 pt-1">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Morning Ritual</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Wednesday, Week 3 of 12</h2>
+</div>
+<!-- Soft Interactive Pace Toggle Pill -->
+<button aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low active:scale-95 transition-all duration-200 shrink-0" id="pace-toggle" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary transition-colors duration-200" id="pace-dot"></span>
+<span id="pace-label">Pace: Steady</span>
+</button>
+</section>
+<!-- Big-Picture Vision Banner (Warm Blush-Cream Card, 20px rounded) -->
+<section class="rounded-[20px] bg-tertiary-fixed/45 border border-outline-variant/70 p-margin">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]" data-icon="auto_awesome">auto_awesome</span>
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider">Your 12-Week North Star</p>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              70 kg &amp; 60% muscle · Coaching portfolio live · $5,000 cushion.
+            </p>
+</div>
+</div>
+</section>
+<!-- 3 Spotlight Pillar Progress Cards -->
+<section aria-labelledby="pillars-heading" class="space-y-space-sm">
+<div class="flex items-baseline justify-between">
+<h3 class="font-title-md text-title-md text-on-surface" id="pillars-heading">Spotlight Pillars</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Week 3 momentum</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<!-- Card 1: Fitness Capital (88%, Terracotta) -->
+<div class="bg-surface-container-lowest rounded-[20px] border border-outline-variant p-3.5 flex flex-col items-center text-center">
+<div class="relative w-14 h-14 flex items-center justify-center mb-2.5">
+<svg class="w-14 h-14" viewbox="0 0 56 56">
+<circle class="text-outline-variant/40" cx="28" cy="28" fill="transparent" r="23" stroke="currentColor" stroke-width="4.5"></circle>
+<circle class="progress-ring-circle text-primary" cx="28" cy="28" fill="transparent" r="23" stroke="currentColor" stroke-dasharray="144.51" stroke-dashoffset="17.34" stroke-linecap="round" stroke-width="4.5"></circle>
+</svg>
+<span class="absolute font-label-md text-label-md text-on-surface font-semibold">88%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-tight">Fitness Capital</p>
+</div>
+<!-- Card 2: Personal Capital (85%, Sage) -->
+<div class="bg-surface-container-lowest rounded-[20px] border border-outline-variant p-3.5 flex flex-col items-center text-center">
+<div class="relative w-14 h-14 flex items-center justify-center mb-2.5">
+<svg class="w-14 h-14" viewbox="0 0 56 56">
+<circle class="text-outline-variant/40" cx="28" cy="28" fill="transparent" r="23" stroke="currentColor" stroke-width="4.5"></circle>
+<circle class="progress-ring-circle text-secondary" cx="28" cy="28" fill="transparent" r="23" stroke="currentColor" stroke-dasharray="144.51" stroke-dashoffset="21.68" stroke-linecap="round" stroke-width="4.5"></circle>
+</svg>
+<span class="absolute font-label-md text-label-md text-on-surface font-semibold">85%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-tight">Personal Capital</p>
+</div>
+<!-- Card 3: Financial Capital (82%, Dusty Rose) -->
+<div class="bg-surface-container-lowest rounded-[20px] border border-outline-variant p-3.5 flex flex-col items-center text-center">
+<div class="relative w-14 h-14 flex items-center justify-center mb-2.5">
+<svg class="w-14 h-14" viewbox="0 0 56 56">
+<circle class="text-outline-variant/40" cx="28" cy="28" fill="transparent" r="23" stroke="currentColor" stroke-width="4.5"></circle>
+<circle class="progress-ring-circle text-tertiary-fixed-dim" cx="28" cy="28" fill="transparent" r="23" stroke="currentColor" stroke-dasharray="144.51" stroke-dashoffset="26.01" stroke-linecap="round" stroke-width="4.5"></circle>
+</svg>
+<span class="absolute font-label-md text-label-md text-on-surface font-semibold">82%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-tight">Financial Capital</p>
+</div>
+</div>
+</section>
+<!-- Today's Checklist Section -->
+<section aria-labelledby="checklist-heading" class="space-y-space-sm">
+<div class="flex items-baseline justify-between">
+<h3 class="font-title-md text-title-md text-on-surface" id="checklist-heading">Today's Checklist</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="checklist-count">2 of 4 complete</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[20px] border border-outline-variant divide-y divide-outline-variant/70 overflow-hidden">
+<!-- Item 1: Checked -->
+<button class="w-full text-left px-margin py-3.5 flex items-center gap-3.5 hover:bg-surface-container-low/60 transition-colors duration-200" data-checked="true" data-checklist-item="" type="button">
+<span class="checkbox-circle w-6 h-6 rounded-full border-[1.5px] border-secondary bg-secondary text-on-secondary flex items-center justify-center shrink-0 transition-all duration-200">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</span>
+<div class="flex-1 min-w-0">
+<p class="item-title font-body-md text-body-md text-on-surface-variant line-through transition-colors duration-200">30g protein breakfast</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant/80">Fitness Capital</p>
+</div>
+</button>
+<!-- Item 2: Unchecked with badge -->
+<button class="w-full text-left px-margin py-3.5 flex items-center gap-3.5 hover:bg-surface-container-low/60 transition-colors duration-200" data-checked="false" data-checklist-item="" type="button">
+<span class="checkbox-circle w-6 h-6 rounded-full border-[1.5px] border-outline-variant bg-transparent text-transparent flex items-center justify-center shrink-0 transition-all duration-200">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="item-title font-body-md text-body-md text-on-surface font-medium transition-colors duration-200">45-min strength session</p>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant/60 font-label-sm text-label-sm text-on-surface-variant shrink-0">3/4 this week</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fitness Capital</p>
+</div>
+</button>
+<!-- Item 3: Checked -->
+<button class="w-full text-left px-margin py-3.5 flex items-center gap-3.5 hover:bg-surface-container-low/60 transition-colors duration-200" data-checked="true" data-checklist-item="" type="button">
+<span class="checkbox-circle w-6 h-6 rounded-full border-[1.5px] border-secondary bg-secondary text-on-secondary flex items-center justify-center shrink-0 transition-all duration-200">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</span>
+<div class="flex-1 min-w-0">
+<p class="item-title font-body-md text-body-md text-on-surface-variant line-through transition-colors duration-200">25-min portfolio writing</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant/80">Personal Capital</p>
+</div>
+</button>
+<!-- Item 4: Unchecked -->
+<button class="w-full text-left px-margin py-3.5 flex items-center gap-3.5 hover:bg-surface-container-low/60 transition-colors duration-200" data-checked="false" data-checklist-item="" type="button">
+<span class="checkbox-circle w-6 h-6 rounded-full border-[1.5px] border-outline-variant bg-transparent text-transparent flex items-center justify-center shrink-0 transition-all duration-200">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</span>
+<div class="flex-1 min-w-0">
+<p class="item-title font-body-md text-body-md text-on-surface font-medium transition-colors duration-200">Mindful spending check-in</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Financial Capital</p>
+</div>
+</button>
+</div>
+</section>
+<!-- Subtle Collapsed Footer Note -->
+<footer class="pt-1 pb-4 flex items-center justify-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="eco">eco</span>
+<p class="font-body-sm text-body-sm">5 pillars resting on gentle maintenance</p>
+</footer>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav aria-label="Primary Navigation" class="bg-surface-container-lowest shadow-sm fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-xs">
+<!-- Active Tab: Today -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="today" data-weight="fill" style="font-variation-settings: 'FILL' 1;">today</span>
+<span class="font-label-sm text-label-sm mt-0.5">Today</span>
+</a>
+<!-- Inactive Tab: 12-Week Plan -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 rounded-full hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-sm text-label-sm mt-0.5">12-Week Plan</span>
+</a>
+<!-- Inactive Tab: Progress -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 rounded-full hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="insights">insights</span>
+<span class="font-label-sm text-label-sm mt-0.5">Progress</span>
+</a>
+</nav>
+</div>
+<script>
+    // Interactive Pace Toggle Pill
+    const paceToggle = document.getElementById('pace-toggle');
+    const paceLabel = document.getElementById('pace-label');
+    const paceDot = document.getElementById('pace-dot');
+    let isGentle = false;
+
+    paceToggle.addEventListener('click', () => {
+      isGentle = !isGentle;
+      paceToggle.setAttribute('aria-pressed', String(isGentle));
+      if (isGentle) {
+        paceLabel.textContent = 'Gentle Day';
+        paceDot.classList.remove('bg-secondary');
+        paceDot.classList.add('bg-primary');
+        paceToggle.classList.add('bg-tertiary-fixed/40', 'border-primary/30');
+      } else {
+        paceLabel.textContent = 'Pace: Steady';
+        paceDot.classList.remove('bg-primary');
+        paceDot.classList.add('bg-secondary');
+        paceToggle.classList.remove('bg-tertiary-fixed/40', 'border-primary/30');
+      }
+    });
+
+    // Interactive Tactile Circular Checkboxes
+    const checklistItems = document.querySelectorAll('[data-checklist-item]');
+    const checklistCount = document.getElementById('checklist-count');
+
+    function updateChecklistCount() {
+      const total = checklistItems.length;
+      const checked = document.querySelectorAll('[data-checklist-item][data-checked="true"]').length;
+      checklistCount.textContent = `${checked} of ${total} complete`;
+    }
+
+    checklistItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        const isChecked = item.getAttribute('data-checked') === 'true';
+        const nextState = !isChecked;
+        item.setAttribute('data-checked', String(nextState));
+
+        const circle = item.querySelector('.checkbox-circle');
+        const title = item.querySelector('.item-title');
+
+        if (nextState) {
+          circle.classList.remove('border-outline-variant', 'bg-transparent', 'text-transparent');
+          circle.classList.add('border-secondary', 'bg-secondary', 'text-on-secondary');
+          title.classList.remove('text-on-surface', 'font-medium');
+          title.classList.add('text-on-surface-variant', 'line-through');
+        } else {
+          circle.classList.remove('border-secondary', 'bg-secondary', 'text-on-secondary');
+          circle.classList.add('border-outline-variant', 'bg-transparent', 'text-transparent');
+          title.classList.remove('text-on-surface-variant', 'line-through');
+          title.classList.add('text-on-surface', 'font-medium');
+        }
+
+        updateChecklistCount();
+      });
+    });
+  </script>
+</body></html>
